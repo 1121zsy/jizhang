@@ -1,5 +1,5 @@
 'use strict';
-/* 小猪记账本 PWA —— 数据全部存在手机本地 localStorage */
+/* 肥鱼记账 PWA —— 数据全部存在手机本地 localStorage */
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -199,7 +199,7 @@ $('#exportBtn').addEventListener('click', () => {
   );
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `记账本备份_${todayStr()}.json`;
+  a.download = `肥鱼记账备份_${todayStr()}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast('已导出备份文件');
