@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>小猪记账本</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#059669">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="top">
+    <span class="logo">🐷 小猪记账本</span>
+    <button id="settingsBtn" class="icon-btn" aria-label="设置">⚙️</button>
+  </div>
+  <div class="month-nav">
+    <button id="prevMonth" aria-label="上个月">‹</button>
+    <span id="monthLabel"></span>
+    <button id="nextMonth" aria-label="下个月">›</button>
+  </div>
+  <div class="summary">
+    <div><label>支出</label><b id="sumExpense">0.00</b></div>
+    <div><label>收入</label><b id="sumIncome">0.00</b></div>
+    <div><label>结余</label><b id="sumBalance">0.00</b></div>
+  </div>
+</header>
+
+<main>
+  <section id="statsCard" class="card hidden">
+    <h3>本月支出分类</h3>
+    <div id="statsList"></div>
+  </section>
+  <section id="listWrap"></section>
+</main>
+
+<button id="fab" class="fab">＋ 记一笔</button>
+
+<div id="overlay" class="overlay"></div>
+
+<section id="addSheet" class="sheet" aria-label="记一笔">
+  <div class="seg">
+    <button id="segExpense" class="on">支出</button>
+    <button id="segIncome">收入</button>
+  </div>
+  <div class="amt-row"><span>¥</span><input id="fAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></div>
+  <div class="cats" id="catChips"></div>
+  <div class="row2">
+    <input id="fDate" type="date">
+    <input id="fNote" type="text" maxlength="30" placeholder="备注（选填）">
+  </div>
+  <button id="saveBtn" class="save-btn">保 存</button>
+</section>
+
+<section id="setSheet" class="sheet" aria-label="设置">
+  <h3>设置</h3>
+  <button class="m-item" id="exportBtn">📤 导出备份（JSON 文件）</button>
+  <button class="m-item" id="importBtn">📥 导入备份</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <button class="m-item danger" id="clearBtn">🗑️ 清空所有数据</button>
+  <button class="m-item" id="closeSet">取消</button>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
