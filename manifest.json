@@ -1,6 +1,6 @@
 {
-  "name": "小猪记账本",
-  "short_name": "记账本",
+  "name": "肥鱼记账",
+  "short_name": "肥鱼记账",
   "description": "简洁好用的手机记账应用",
   "start_url": "./index.html",
   "scope": "./",
