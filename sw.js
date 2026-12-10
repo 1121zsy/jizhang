@@ -1,5 +1,5 @@
 /* 小猪记账本 Service Worker —— 离线缓存 */
-const CACHE = 'jizhang-v1';
+const CACHE = 'feiyu-v1';
 const ASSETS = [
   './',
   './index.html',
